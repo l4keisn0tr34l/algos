@@ -1,29 +1,21 @@
-# DAA Lab Solutions
+# DAA C++ Lab Solutions
 
-This directory contains lab-focused material.
+All 12 experiments are available as C++ programs in `implementations/`.
+See [CPP_LAB_VERIFICATION.md](CPP_LAB_VERIFICATION.md) for the source list, checks and input conventions.
 
-```text
-lab/
-  how_to_solve/       # explanation + algorithm for each lab problem
-  implementations/    # runnable Python implementations
+Compile and run one program at a time, for example from this folder:
+
+```sh
+g++ -std=c++17 implementations/02_iterative_merge_sort.cpp -o iterative_merge_sort
+./iterative_merge_sort
 ```
 
-Run any implementation like:
+For filenames containing spaces, use quotes:
 
-```bash
-python3 lab/implementations/02_iterative_merge_sort.py
+```sh
+g++ -std=c++17 "implementations/knapsack using dynamic.cpp" -o knapsack_using_dynamic
+./knapsack_using_dynamic
 ```
 
-Lab list:
-
-1. Execution time measurement
-2. Iterative Merge Sort
-3. Random weighted graph generator
-4. Priority queue using MinHeap
-5. MST algorithms: Kruskal and Prim
-6. Dijkstra SSSP
-7. Huffman Coding
-8. Optimal Merge Pattern
-9. Fractional Knapsack
-10. 0/1 Knapsack DP with `C[][]` and `Keep[][]`
-11. LCS DP with constructed tables
+The practical PDF is in `../output/pdf/` relative to the repository root's `lab/` folder (that is, `~/daa/output/pdf/`).
+The existing Python study implementations are retained separately; the practical file contains C++ only.

@@ -147,9 +147,9 @@ to:
 
 ## Graph Basics
 
-- [ ] Graph terminology
-- [ ] Directed vs undirected graph
-- [ ] Weighted vs unweighted graph
+- [x] Graph terminology
+- [x] Directed vs undirected graph
+- [x] Weighted vs unweighted graph
 - [ ] Adjacency matrix
 - [ ] Adjacency list
 - [ ] Matrix vs list comparison
@@ -205,7 +205,7 @@ to:
 
 ## Greedy Method
 
-- [ ] Greedy algorithm definition
+- [x] Greedy algorithm definition
 - [ ] Greedy choice property
 - [ ] Optimal substructure
 - [ ] When greedy works
@@ -215,42 +215,42 @@ to:
 
 ## Activity Selection
 
-- [ ] Activity selection problem statement
-- [ ] Greedy rule: earliest finish time
-- [ ] Activity selection algorithm
-- [ ] Activity selection implementation
+- [x] Activity selection problem statement
+- [x] Greedy rule: earliest finish time
+- [x] Activity selection algorithm
+- [x] Activity selection implementation
 - [ ] Activity selection complexity
 - [ ] Activity selection dry run
 
 ## Fractional Knapsack
 
-- [ ] Fractional knapsack problem statement
-- [ ] Greedy rule: highest value/weight ratio
-- [ ] Fractional knapsack algorithm
-- [ ] Fractional knapsack implementation
+- [x] Fractional knapsack problem statement
+- [x] Greedy rule: highest value/weight ratio
+- [x] Fractional knapsack algorithm
+- [x] Fractional knapsack implementation
 - [ ] Fractional knapsack complexity
 - [ ] Fractional vs 0/1 knapsack comparison
 
 ## Huffman Coding
 
-- [ ] Huffman coding problem statement
-- [ ] Prefix-free codes
-- [ ] Greedy rule: merge two minimum frequencies
-- [ ] Huffman tree construction
-- [ ] Huffman coding algorithm
-- [ ] Huffman coding implementation
-- [ ] Assigning binary codes
-- [ ] Average code length calculation
-- [ ] Fixed-length vs Huffman coding comparison
+- [x] Huffman coding problem statement
+- [x] Prefix-free codes
+- [x] Greedy rule: merge two minimum frequencies
+- [x] Huffman tree construction
+- [x] Huffman coding algorithm
+- [x] Huffman coding implementation
+- [x] Assigning binary codes
+- [x] Average code length calculation
+- [x] Fixed-length vs Huffman coding comparison
 
 ## Minimum Spanning Tree Basics
 
-- [ ] Spanning tree definition
-- [ ] MST definition
-- [ ] MST properties
+- [x] Spanning tree definition
+- [x] MST definition
+- [x] MST properties
 - [ ] Cut property
 - [ ] Cycle property
-- [ ] MST vs shortest path tree
+- [x] MST vs shortest path tree
 
 ## Disjoint Set Union / Union-Find
 
@@ -264,44 +264,43 @@ to:
 - [ ] DSU amortized complexity
 
 ## Kruskal's Algorithm
-
-- [ ] Kruskal problem statement
-- [ ] Greedy rule: smallest safe edge
-- [ ] Sorting edges
+- [x] Kruskal problem statement
+- [x] Greedy rule: smallest safe edge
+- [x] Sorting edges
 - [ ] Cycle detection using DSU
-- [ ] Kruskal algorithm
-- [ ] Kruskal implementation
-- [ ] Kruskal dry run
+- [x] Kruskal algorithm
+- [x] Kruskal implementation
+- [x] Kruskal dry run
 - [ ] Kruskal complexity
 
 ## Prim's Algorithm
 
-- [ ] Prim problem statement
-- [ ] Greedy rule: smallest edge from current tree to outside vertex
-- [ ] Prim algorithm
-- [ ] Prim implementation using heap
-- [ ] Prim dry run
+- [x] Prim problem statement
+- [x] Greedy rule: smallest edge from current tree to outside vertex
+- [x] Prim algorithm
+- [x] Prim implementation using heap
+- [x] Prim dry run
 - [ ] Prim complexity with heap
 - [ ] Prim complexity with adjacency matrix
 
 ## Shortest Path Basics
 
-- [ ] Single-source shortest path definition
-- [ ] Relaxation
-- [ ] Negative edge
-- [ ] Negative cycle
-- [ ] Shortest path vs MST
+- [x] Single-source shortest path definition
+- [x] Relaxation
+- [x] Negative edge
+- [x] Negative cycle
+- [x] Shortest path vs MST
 
 ## Dijkstra's Algorithm
 
-- [ ] Dijkstra problem statement
-- [ ] Non-negative edge requirement
-- [ ] Greedy rule: nearest unvisited vertex
-- [ ] Dijkstra algorithm
+- [x] Dijkstra problem statement
+- [x] Non-negative edge requirement
+- [x] Greedy rule: nearest unvisited vertex
+- [x] Dijkstra algorithm
 - [ ] Dijkstra implementation
 - [ ] Dijkstra dry run table
 - [ ] Dijkstra complexity
-- [ ] Why Dijkstra fails with negative edges
+- [x] Why Dijkstra fails with negative edges
 
 ## Bellman-Ford Algorithm
 

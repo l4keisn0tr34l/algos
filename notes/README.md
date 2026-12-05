@@ -41,3 +41,8 @@
 - [Dijkstra vs Bellman-Ford](unit3/12_dijkstra_vs_bellman_ford.md)
 - [Greedy PYQ Patterns](unit3/13_greedy_pyq_patterns.md)
 - [Important Comparisons](unit3/14_comparisons.md)
+
+## Unit IV
+
+- [Dynamic Programming](unit4/dp/README.md)
+- [Backtracking](unit4/backtracking/README.md)

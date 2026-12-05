@@ -31,7 +31,7 @@ Dijkstra(G, source):
 
     while Q is not empty:
         (d, u) = ExtractMin(Q)
-
+V
         if d > dist[u]:
             continue
 

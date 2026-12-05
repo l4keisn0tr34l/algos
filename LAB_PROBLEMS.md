@@ -175,6 +175,18 @@ Requirements:
 
 ---
 
+## Assignment 12 — Matrix Chain Multiplication using Dynamic Programming
+
+- [x] Implement Matrix Chain Multiplication using DP
+- [x] Display the DP cost table
+- [x] Display the minimum number of scalar multiplications
+
+**Verified implementation:** `lab/implementations/matrix chain.cpp`
+
+**Topic mapping:** Unit IV — Dynamic Programming.
+
+---
+
 # Priority for Current Study
 
 Since we are currently focusing on Units II and III, prioritize:

@@ -525,9 +525,9 @@ Yes for lab and useful for Huffman/Prim/Dijkstra.
 3. Display `C[][]` and `Keep[][]`. `[D/C]`
 4. Trace selected items. `[D]`
 
-### Memorize?
+### Derive and Trace
 
-For lab yes. For current Units I–III, lower priority.
+Use the [knapsack derivation and dry run](notes/unit4/dp/02_01_knapsack.md) for the value table, then use the [lab walkthrough](lab/how_to_solve/10_01_knapsack_dp.md) to record each take/skip choice and recover the selected items.
 
 ---
 

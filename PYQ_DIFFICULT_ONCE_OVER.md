@@ -609,6 +609,12 @@ C[i][w] = max value using first i items with capacity w
 
 Recurrence:
 
+`n` counts the items. The row index `i` counts how many items are available, and column index `w` is a weight limit from 0 through `W`. The entry stores **value**. Here `weight[i]` and `value[i]` are the weight and value of the current item, numbered from 1.
+
+To fill a cell, first ask what the bag could earn without item `i`. There are `i-1` earlier choices and the whole capacity is still available, giving `C[i-1][w]`. Taking the item is possible only if `weight[i] <= w`. Its weight leaves `w-weight[i]` for the earlier items, and its value adds `value[i]` to the value of those items. The take candidate also reads row `i-1` so it cannot reuse the current item. Every feasible selection either takes or skips the item, so keep the larger feasible value.
+
+Initialize row 0 to zero and fill rows in increasing item order so both lookups are ready. For positive weights, column 0 also stays zero. For example, if item 1 weighs 2 and earns 3 and item 2 weighs 3 and earns 4, at capacity 5 skipping item 2 gives `C[1][5] = 3`. Taking it gives `4 + C[1][5-3] = 4 + 3 = 7`. Write 7 and mark the take decision. The original problem's value is `C[n][W]`.
+
 ```text
 if weight[i] > w:
     C[i][w] = C[i-1][w]
@@ -623,11 +629,9 @@ Keep[i][w] = 1 if item i is selected
 Keep[i][w] = 0 otherwise
 ```
 
-Complexity:
+A 1 sends traceback to the previous row and to the column with `weight[i]` less capacity. A 0 sends it straight up. Either decision moves past one item, so traceback takes at most `n` steps.
 
-```text
-O(nW)
-```
+The table has `(n+1)(W+1)` cells, including row and column 0. Each cell uses a constant number of lookups and arithmetic operations, so filling the table takes `Θ((n+1)(W+1))` time and space, or `Θ(nW)` for positive `n` and `W`.
 
 ---
 

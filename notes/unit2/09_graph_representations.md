@@ -9,7 +9,7 @@ G = (V, E)
 ```
 
 Where:
-
+V
 - `V` = set of vertices
 - `E` = set of edges
 
