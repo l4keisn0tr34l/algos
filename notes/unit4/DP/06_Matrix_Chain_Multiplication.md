@@ -1,27 +1,40 @@
 # Matrix chain multiplication
 Find the cheapest parenthesization, not the matrix product itself. Multiplying a p×q matrix by q×r produces p×r entries each needing q scalar multiplications, so cost=pqr.
 ## Derivation
-Dimension array p[0..n]: A_i has dimensions p[i-1] × p[i]. M[i,j] is minimum cost for matrices i through j. Split after k (i<=k<j). Left chain costs M[i,k] and produces p[i-1]×p[k]; right costs M[k+1,j] and produces p[k]×p[j]. Multiply results for p[i-1]*p[k]*p[j]. Minimize sum of all three costs over k. M[i,i]=0 since a single matrix needs no multiplication.
+Dimension array p[0..n]: A_i has dimensions p[i-1] × p[i]. m[i][j] is minimum cost for matrices i through j. Split after k (i<=k<j). Left chain costs m[i][k] and produces p[i-1]×p[k]; right costs m[k+1][j] and produces p[k]×p[j]. Multiply results for p[i-1]*p[k]*p[j]. Minimize sum of all three costs over k. m[i][i]=0 since a single matrix needs no multiplication.
 ```text
-MatrixChain(p,n):
-    // Individual matrices cost nothing to parenthesize
-    for i=1 to n: M[i,i]=0
-    // Solve short chains before long ones
-    for L=2 to n:
-        // Choose the first matrix; the chain must fit
-        for i=1 to n-L+1:
-            // L matrices starting at i end at i+L-1
-            j=i+L-1
-            // We are looking for a minimum
-            M[i,j]=INFINITY
-            // Try every legal final split
-            for k=i to j-1:
-                // Pay for left, right, and their final multiplication
-                cost=M[i,k]+M[k+1,j]+p[i-1]*p[k]*p[j]
-                if cost<M[i,j]:
-                    M[i,j]=cost
-                    split[i,j]=k
-    return M[1,n]
+MatrixChain(p, n):
+
+    // A single matrix needs no multiplication
+    for i = 1 to n:
+        m[i][i] = 0
+
+    // Consider chains of increasing length
+    for L = 2 to n:
+
+        // Choose the starting matrix
+        for i = 1 to n-L+1:
+
+            // Calculate the ending matrix
+            j = i + L - 1
+
+            // Initialize the minimum cost
+            m[i][j] = INFINITY
+
+            // Try every possible split
+            for k = i to j-1:
+
+                // Left cost + right cost + combining cost
+                cost = m[i][k]
+                     + m[k+1][j]
+                     + p[i-1]*p[k]*p[j]
+
+                // Have we found a cheaper split?
+                if cost < m[i][j]:
+                    m[i][j] = cost
+                    split[i][j] = k
+
+    return m[1][n]
 ```
 Why j=i+L-1? L=j-i+1. Why i<=n-L+1? j must not exceed n. k cannot equal j because the right chain would be empty.
 ## Dry run p=[10,20,30,40,30]

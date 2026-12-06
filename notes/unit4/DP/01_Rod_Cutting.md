@@ -10,24 +10,26 @@ Define dp[i] as the maximum revenue from length i. Choose a first piece j. Selli
 
 ```text
 RodCutting(p, n):
+
     // An empty rod earns nothing
     dp[0] = 0
-    // Solve rods from smallest to largest
+
+    // Solve smaller rod lengths first
     for i = 1 to n:
-        // No candidate has been examined yet
+
+        // Initialize the maximum revenue
         dp[i] = -INFINITY
+
         // Try every possible first-piece length
         for j = 1 to i:
-            // Sell the first piece, optimally cut the remainder
-            candidate = p[j] + dp[i-j]
-            // Keep only the best revenue for this rod length
-            if candidate > dp[i]:
-                dp[i] = candidate
-                firstCut[i] = j
-    // Return the answer for the original rod
+
+            // Sell this piece and optimize the rest
+            dp[i] = max(dp[i], p[j] + dp[i-j])
+
+    // Return the best revenue for the entire rod
     return dp[n]
 ```
-Negative infinity ensures the first candidate wins even for negative prices; zero also works for nonnegative prices. firstCut is optional: repeatedly subtract firstCut[i] from i to reconstruct cuts.
+Negative infinity ensures the first candidate wins even for negative prices; zero also works for nonnegative prices.
 
 ## Dry run
 Prices for lengths 1,2,3,4 are 1,5,8,9.

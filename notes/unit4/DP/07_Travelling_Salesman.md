@@ -3,20 +3,29 @@ Start at A, visit every other city once, return to A, minimize cost.
 ## Derivation
 G(i,S) is minimum remaining cost from current city i, visiting every city in unvisited set S, then returning to A. Choose next city j in S. Travel costs C[i,j]; current city becomes j; remove j from S to avoid revisits. Add G(j,S minus {j}), try all possible next cities and take minimum. Base G(i,empty)=C[i,A] because you still have to return home.
 ```text
-TSP(i,S):
-    // No unvisited city remains: return to start
-    if S is empty: return C[i,A]
-    // Reuse this exact current-city / remaining-set state
-    if memo[i,S] exists: return memo[i,S]
-    // No next-city choice has been tried yet
-    best=INFINITY
-    for each j in S:
-        // Travel to j, then optimally finish the smaller journey
-        cost=C[i,j]+TSP(j,S minus {j})
-        // Keep the cheapest full continuation
-        best=min(best,cost)
-    memo[i,S]=best
-    return best
+TSP(i, S):
+
+    // Are there no cities left to visit?
+    if S is empty:
+        return C[i][start]
+
+    // Have I already solved this subproblem?
+    if dp[i][S] exists:
+        return dp[i][S]
+
+    // Initialize the minimum travelling cost
+    dp[i][S] = INFINITY
+
+    // Try every remaining city
+    for each city j in S:
+
+        // Travel to j and finish the remaining journey
+        cost = C[i][j] + TSP(j, S - {j})
+
+        // Keep the cheapest journey
+        dp[i][S] = min(dp[i][S], cost)
+
+    return dp[i][S]
 ```
 Initial call TSP(A,all cities except A). Use a bitmask for S: B=1,C=2,D=4, so {B,D}=5. Bottom-up alternative fills in increasing set size.
 ## Dry run
